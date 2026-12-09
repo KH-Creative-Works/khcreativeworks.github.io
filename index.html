@@ -54,25 +54,47 @@ body {
     padding: 0;
 }
 .hero {
-    background: linear-gradient(
-        rgba(47,93,63,.85),
-        rgba(47,93,63,.85)
-    ),
-    url('images/hero.jpg');
-    background-size: cover;
-    background-position: center;
-    color: white;
-    text-align: center;
-    padding: 120px 20px;
+    background: var(--cream);
+    padding: 60px 20px;
 }
-.hero h1 {
+
+.hero-content {
+    max-width: 1200px;
+    margin: 0 auto;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 50px;
+}
+
+.hero-text {
+    flex: 1;
+}
+
+.hero-text h1 {
     font-size: 3rem;
+    color: var(--forest);
     margin-bottom: 20px;
+    line-height: 1.2;
 }
-.hero p {
-    max-width: 700px;
-    margin: auto;
+
+.hero-text p {
     font-size: 1.2rem;
+    margin-bottom: 30px;
+    max-width: 600px;
+}
+
+.hero-image {
+    flex: 1;
+}
+
+.hero-image img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 10px;
+    box-shadow: 0 8px 25px rgba(0,0,0,.15);
 }
 .btn {
     display: inline-block;
@@ -144,6 +166,23 @@ footer {
 footer a {
     color: white;
 }
+
+@media (max-width: 768px) {
+
+    .hero-content {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .hero-text p {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .hero-text h1 {
+        font-size: 2.2rem;
+    }
+}
 </style>
 </head>
 
@@ -166,16 +205,25 @@ footer a {
 </header>
 
 <section class="hero">
-<h1>Nature-Inspired Books & Creative Projects</h1>
+    <div class="hero-content">
+        <div class="hero-text">
+            <h1>Nature-Inspired Books & Creative Projects</h1>
 
-<p>
-Celebrating Canada's landscapes, wildlife, and outdoor heritage through
-coloring books, educational guides, and creative resources.
-</p>
+            <p>
+                Celebrating Canada's landscapes, wildlife, and outdoor heritage
+                through coloring books, educational guides, and creative resources.
+            </p>
 
-<a href="#books" class="btn">
-Explore Our Books
-</a>
+            <a href="#books" class="btn">
+                Explore Our Books
+            </a>
+        </div>
+
+        <div class="hero-image">
+            <img src="images/hero.jpg"
+                 alt="Canadian wilderness landscape">
+        </div>
+    </div>
 </section>
 
 <section id="about" class="section">
