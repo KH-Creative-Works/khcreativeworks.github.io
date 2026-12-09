@@ -35,45 +35,9 @@ body {
     margin: auto;
 }
 
-header {
-    background: var(--forest);
-    color: white;
-    padding: 20px 0;
-}
-
-nav {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-
-.logo-container {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-}
-
 .logo {
-    height: 80px;   /* adjust as needed */
-    width: auto;
+    height: 60px;
 }
-
-.logo-container span {
-    font-size: 1.8rem;
-    font-weight: bold;
-}
-
-nav ul {
-    display: flex;
-    list-style: none;
-    gap: 25px;
-}
-
-nav a {
-    color: white;
-    text-decoration: none;
-}
-
 .hero {
     background: linear-gradient(
         rgba(47,93,63,.85),
@@ -188,22 +152,19 @@ footer a {
 <body>
 
 <header>
-<div class="container">
-<nav>
-<div class="logo-container">
-    <img src="images/logo.png" alt="KH Creative Works Logo" class="logo">
-    <span>KH Creative Works</span>
-</div>
+    <nav class="navbar">
+        <div class="logo-container">
+            <img src="images/logo.png" alt="KH Creative Works Logo" class="logo">
+            <span class="site-title">KH Creative Works</span>
+        </div>
 
-<ul>
-<li><a href="about.html">About</a></li>
-<li><a href="#books">Books</a></li>
-<li><a href="#resources">Resources</a></li>
-<li><a href="#contact">Contact</a></li>
-</ul>
-
-</nav>
-</div>
+        <ul class="nav-links">
+            <li><a href="#about">About</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#shop">Shop</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
 </header>
 
 <section class="hero">
