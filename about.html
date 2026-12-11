@@ -59,12 +59,50 @@ p {
     background-color: #40654a;
 }
 
+.author-section {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    max-width: 900px;
+    margin: 60px auto;
+}
+
+.author-image img {
+    width: 220px;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 50%;
+    box-shadow: 0 4px 12px rgba(0,0,0,.15);
+}
+
+.author-bio {
+    flex: 1;
+}
+
+.author-bio h2 {
+    color: var(--forest);
+    margin-bottom: 15px;
+}
+
 footer {
     background-color: #2f5d3f;
     color: white;
     text-align: center;
     padding: 25px;
     margin-top: 50px;
+}
+
+@media (max-width: 768px) {
+
+    .author-section {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .author-image img {
+        width: 180px;
+        height: 180px;
+    }
 }
 </style>
 
@@ -111,6 +149,28 @@ Warm regards,
 <strong>Ken Hathaway</strong><br>
 Founder, KH Creative Works
 </p>
+
+<section class="author-section">
+
+    <div class="author-image">
+        <img src="images/pic 1 cropped.jpg"
+             alt="Ken Hathaway">
+    </div>
+
+    <div class="author-bio">
+        <h2>About the Author</h2>
+
+        <p>
+            Ken Hathaway is the founder of KH Creative Works, an independent
+            Canadian publisher based in New Brunswick. Inspired by Canada's
+            landscapes, wildlife, and outdoor heritage, he creates colouring books,
+            educational guides, and creative resources that encourage exploration,
+            learning, and appreciation of the natural world.
+        </p>
+
+    </div>
+
+</section>
 
 <p>
 <em>Nature-Inspired Books & Creative Projects from Canada</em>
