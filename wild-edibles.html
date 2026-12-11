@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Wild Edibles Made Simple | KH Creative Works</title>
+
+<style>
+:root {
+    --forest: #2f5d3f;
+    --pine: #40654a;
+    --sage: #748c76;
+    --cream: #f7f5ef;
+    --light: #ffffff;
+    --text: #333333;
+    --accent: #c89f65;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Georgia, serif;
+    background: var(--cream);
+    color: var(--text);
+    line-height: 1.7;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: auto;
+}
+
+header {
+    background: white;
+    padding: 15px 30px;
+    box-shadow: 0 2px 10px rgba(0,0,0,.08);
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.logo-container {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.logo {
+    height: 60px;
+}
+
+.site-title {
+    font-size: 1.7rem;
+    font-weight: bold;
+    color: var(--forest);
+}
+
+.nav-links {
+    display: flex;
+    gap: 30px;
+    list-style: none;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--forest);
+    font-weight: bold;
+}
+
+.hero {
+    background: white;
+    padding: 80px 20px;
+}
+
+.hero-content {
+    max-width: 1200px;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    gap: 60px;
+}
+
+.hero-text {
+    flex: 1;
+}
+
+.hero-text h1 {
+    font-size: 3rem;
+    color: var(--forest);
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.hero-text p {
+    font-size: 1.2rem;
+    margin-bottom: 30px;
+}
+
+.hero-image {
+    flex: 1;
+}
+
+.hero-image img {
+    width: 100%;
+    border-radius: 10px;
+    box-shadow: 0 8px 25px rgba(0,0,0,.15);
+}
+
+.btn {
+    display: inline-block;
+    background: var(--accent);
+    color: white;
+    text-decoration: none;
+    padding: 14px 28px;
+    border-radius: 4px;
+    font-weight: bold;
+}
+
+.section {
+    padding: 80px 0;
+}
+
+.section h2 {
+    text-align: center;
+    color: var(--forest);
+    margin-bottom: 20px;
+}
+
+.section-intro {
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto 50px;
+}
+
+.product-details {
+    background: white;
+    padding: 40px;
+    border-radius: 8px;
+    max-width: 900px;
+    margin: auto;
+    box-shadow: 0 4px 12px rgba(0,0,0,.08);
+}
+
+.product-details ul {
+    margin-left: 25px;
+    margin-top: 15px;
+}
+
+.features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
+    gap: 30px;
+}
+
+.feature {
+    background: white;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,.08);
+}
+
+.feature h3 {
+    color: var(--forest);
+    margin-bottom: 10px;
+}
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
+    gap: 25px;
+}
+
+.gallery img {
+    width: 100%;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,.08);
+}
+
+.author-section {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    max-width: 900px;
+    margin: auto;
+}
+
+.author-image img {
+    width: 220px;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 50%;
+    box-shadow: 0 4px 12px rgba(0,0,0,.15);
+}
+
+.author-bio {
+    flex: 1;
+}
+
+.author-bio h2 {
+    text-align: left;
+    margin-bottom: 15px;
+}
+
+.faq {
+    max-width: 900px;
+    margin: auto;
+}
+
+.faq-item {
+    background: white;
+    padding: 25px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+.faq-item h3 {
+    color: var(--forest);
+    margin-bottom: 10px;
+}
+
+.cta {
+    background: var(--forest);
+    color: white;
+    text-align: center;
+    padding: 80px 20px;
+}
+
+.cta h2 {
+    margin-bottom: 20px;
+}
+
+.cta p {
+    max-width: 700px;
+    margin: auto auto 30px;
+}
+
+footer {
+    background: #244430;
+    color: white;
+    text-align: center;
+    padding: 40px 20px;
+}
+
+footer a {
+    color: white;
+}
+
+@media (max-width: 768px) {
+
+    .hero-content {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .author-section {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .author-bio h2 {
+        text-align: center;
+    }
+
+    .navbar {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .hero-text h1 {
+        font-size: 2.2rem;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <nav class="navbar">
+
+        <div class="logo-container">
+            <img src="images/logo.png" alt="KH Creative Works Logo" class="logo">
+            <span class="site-title">KH Creative Works</span>
+        </div>
+
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="wild-canada.html">Wild Canada</a></li>
+            <li><a href="wild-edibles.html">Wild Edibles</a></li>
+        </ul>
+
+    </nav>
+</header>
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <div class="hero-text">
+
+            <h1>Discover Wild Edible Plants With Confidence</h1>
+
+            <p>
+                Learn how to recognize, understand, and appreciate a variety of
+                wild edible plants through this practical and beginner-friendly guide.
+                Whether you're curious about foraging, nature study, or outdoor
+                learning, this book provides a clear and approachable introduction.
+            </p>
+
+            <a href="#buy" class="btn">
+                Download Your Guide Today
+            </a>
+
+        </div>
+
+        <div class="hero-image">
+            <img src="images/wild-edibles-cover.jpg"
+                 alt="Wild Edibles Made Simple">
+        </div>
+
+    </div>
+
+</section>
+
+<section class="section">
+
+    <div class="container">
+
+        <div class="product-details">
+
+            <h2>Inside the Guide</h2>
+
+            <ul>
+                <li>42 pages of practical information</li>
+                <li>Over 10,000 words of content</li>
+                <li>Plant descriptions and identification guidance</li>
+                <li>Helpful charts and reference material</li>
+                <li>Clear illustrations and photographs</li>
+                <li>Instant PDF download</li>
+            </ul>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section class="section">
+
+    <div class="container">
+
+        <h2>What You'll Learn</h2>
+
+        <p class="section-intro">
+            Build a stronger understanding of common wild edible plants and
+            develop a deeper appreciation for the natural world around you.
+        </p>
+
+        <div class="features">
+
+            <div class="feature">
+                <h3>🌿 Plant Identification</h3>
+                <p>Learn the key characteristics that help distinguish common edible plants.</p>
+            </div>
+
+            <div class="feature">
+                <h3>📖 Practical Knowledge</h3>
+                <p>Understand habitat, growth habits, and useful plant information.</p>
+            </div>
+
+            <div class="feature">
+                <h3>🍃 Respect for Nature</h3>
+                <p>Discover the importance of responsible outdoor stewardship.</p>
+            </div>
+
+            <div class="feature">
+                <h3>🥾 Beginner Friendly</h3>
+                <p>Written in clear language for newcomers and outdoor enthusiasts alike.</p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section class="section">
+
+    <div class="container">
+
+        <h2>Sample Pages</h2>
+
+        <div class="gallery">
+            <img src="images/plant1.jpg" alt="Sample Plant Page">
+            <img src="images/plant2.jpg" alt="Sample Plant Page">
+            <img src="images/plant3.jpg" alt="Sample Plant Page">
+            <img src="images/plant4.jpg" alt="Sample Plant Page">
+        </div>
+
+    </div>
+
+</section>
+
+<section class="section">
+
+    <div class="container">
+
+        <h2>Why Readers Love This Guide</h2>
+
+        <div class="features">
+
+            <div class="feature">
+                <h3>✅ Easy To Understand</h3>
+                <p>Information is presented in straightforward language without unnecessary jargon.</p>
+            </div>
+
+            <div class="feature">
+                <h3>✅ Beautifully Illustrated</h3>
+                <p>Helpful images make learning easier and more engaging.</p>
+            </div>
+
+            <div class="feature">
+                <h3>✅ Learn At Your Own Pace</h3>
+                <p>Read digitally or print a personal copy for reference.</p>
+            </div>
+
+            <div class="feature">
+                <h3>✅ Canadian Perspective</h3>
+                <p>Created by a Canadian author with a passion for nature and outdoor education.</p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section class="section">
+
+    <div class="container">
+
+        <div class="author-section">
+
+            <div class="author-image">
+                <img src="images/pic 1 cropped.jpg"
+                     alt="Ken Hathaway">
+            </div>
+
+            <div class="author-bio">
+
+                <h2>About the Author</h2>
+
+                <p>
+                    Ken Hathaway is the founder of KH Creative Works and a lifelong
+                    student of nature. Through books, guides, and creative projects,
+                    he shares practical knowledge and encourages a deeper appreciation
+                    of Canada's landscapes, wildlife, and natural heritage.
+                </p>
+
+                <p style="margin-top:15px;">
+                    <strong>Ken Hathaway</strong><br>
+                    Founder, KH Creative Works
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section class="section">
+
+    <div class="container faq">
+
+        <h2>Frequently Asked Questions</h2>
+
+        <div class="faq-item">
+            <h3>What format is the guide delivered in?</h3>
+            <p>A downloadable PDF available immediately after purchase.</p>
+        </div>
+
+        <div class="faq-item">
+            <h3>Is this suitable for beginners?</h3>
+            <p>Yes. The guide was specifically written for readers who are new to the subject.</p>
+        </div>
+
+        <div class="faq-item">
+            <h3>Can I print the guide?</h3>
+            <p>Absolutely. You may print a personal reference copy.</p>
+        </div>
+
+        <div class="faq-item">
+            <h3>Does this book guarantee safe plant identification?</h3>
+            <p>No. Always use multiple reliable sources and exercise caution when identifying or consuming wild plants.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<section id="buy" class="cta">
+
+    <h2>Start Exploring Nature's Pantry Today</h2>
+
+    <p>
+        Build your knowledge, deepen your connection with nature,
+        and explore the fascinating world of wild edible plants.
+    </p>
+
+    <a href="https://kenhathaway.gumroad.com/l/bpemrn?_gl=1*ton30t*_ga*MTMwMDM0MDk2Mi4xNzk2NzU0NDA5*_ga_6LJN6D94N6*czE3OTY3NjAwNjMkbzIkZzEkdDE3OTY3NjEwNjckajE3JGwwJGgw"
+       target="_blank"
+       rel="noopener noreferrer"
+       class="btn">
+       Download Wild Edibles Made Simple
+    </a>
+
+</section>
+
+<footer>
+
+    <p>© 2026 KH Creative Works</p>
+
+    <p>Created in New Brunswick, Canada</p>
+
+</footer>
+
+</body>
+</html>
