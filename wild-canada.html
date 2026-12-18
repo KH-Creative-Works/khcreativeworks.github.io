@@ -579,6 +579,93 @@ footer {
     }
 
 }
+    /* KH CREATIVE WORKS FOOTER */
+
+.site-footer {
+    background: #263f30;
+    color: #ffffff;
+    text-align: center;
+    padding: 45px 20px 30px;
+}
+
+/* Footer Navigation */
+
+.footer-nav {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px 30px;
+    margin-bottom: 30px;
+}
+
+.footer-nav a {
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 500;
+    transition: color 0.2s ease;
+}
+
+.footer-nav a:hover {
+    color: #c7dfa8;
+    text-decoration: underline;
+}
+
+.footer-nav a:focus-visible {
+    outline: 2px solid #c7dfa8;
+    outline-offset: 5px;
+}
+
+/* Decorative Divider */
+
+.footer-divider {
+    width: 120px;
+    height: 1px;
+    background: #8eab91;
+    margin: 0 auto 25px;
+}
+
+/* Footer Text */
+
+.site-footer p {
+    margin: 8px 0;
+    line-height: 1.6;
+}
+
+.footer-copyright {
+    font-size: 0.95rem;
+}
+
+.footer-location {
+    font-size: 0.9rem;
+    color: #d4e2d5;
+}
+
+.footer-tagline {
+    font-size: 0.9rem;
+    font-style: italic;
+    color: #d4e2d5;
+    margin-top: 15px !important;
+}
+
+/* Mobile Footer */
+
+@media (max-width: 600px) {
+
+    .site-footer {
+        padding: 35px 15px 25px;
+    }
+
+    .footer-nav {
+        gap: 15px 20px;
+    }
+
+    .footer-nav a {
+        font-size: 0.95rem;
+    }
+
+}
 </style>
 </head>
 
@@ -1105,14 +1192,40 @@ footer {
     </div>
 
 </section>
+<!-- KH CREATIVE WORKS FOOTER -->
 
-<footer>
+<footer class="site-footer">
 
-    <p>© 2026 KH Creative Works</p>
+    <nav class="footer-nav" aria-label="Footer navigation">
 
-    <p>Created in New Brunswick, Canada</p>
+        <a href="index.html">Home</a>
+
+        <a href="about.html">About</a>
+
+        <a href="wild-edibles.html">Wild Edibles</a>
+
+        <a href="contact.html">Contact</a>
+
+        <a href="#">Back to Top ↑</a>
+
+    </nav>
+
+    <div class="footer-divider"></div>
+
+    <p class="footer-copyright">
+        &copy; 2026 KH Creative Works
+    </p>
+
+    <p class="footer-location">
+        Created in New Brunswick, Canada
+    </p>
+
+    <p class="footer-tagline">
+        Artfully made, professionally presented.
+    </p>
 
 </footer>
+
 <!-- WILD CANADA IMAGE VIEWER -->
 
 <dialog id="imageViewer" aria-label="Wild Canada illustration preview">
