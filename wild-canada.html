@@ -128,6 +128,47 @@ header {
     font-weight: bold;
 }
 
+ /* What's Included Section */
+
+.included-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+    margin-top: 30px;
+}
+
+.included-item {
+    padding: 22px;
+    background: #f5f8f2;
+    border-radius: 10px;
+    text-align: left;
+}
+
+.included-item h3 {
+    margin-bottom: 12px;
+    color: #355c42;
+    font-size: 1.1rem;
+}
+
+.included-item p {
+    line-height: 1.7;
+}
+
+.included-tagline {
+    text-align: center;
+    font-size: 1.25rem;
+    font-weight: bold;
+    color: #355c42;
+    margin-top: 35px;
+}
+
+/* Mobile Layout */
+
+@media (max-width: 768px) {
+   *.included-grid {
+        grid-temp*ate-columns: 1fr;
+    }
+}   
 .section {
     padding: 80px 0;
 }
@@ -337,20 +378,79 @@ footer {
 
     <div class="container">
 
-        <div class="product-details">
+     <div class="product-details">
 
-            <h2>What's Included</h2>
+    <h2>
+        Everything You Need for Your
+        Canadian Colouring Adventure
+    </h2>
 
-            <ul>
-                <li>58 detailed colouring pages</li>
-                <li>Canadian wildlife and landscapes</li>
-                <li>Lakes, forests, mountains, and wilderness scenes</li>
-                <li>Suitable for coloured pencils, markers, and gel pens</li>
-                <li>Instant digital PDF download</li>
-                <li>Print pages as often as you like for personal use</li>
-            </ul>
+    <p class="section-intro">
+        Discover a thoughtfully created collection
+        designed to bring Canada's natural beauty
+        to life through colour.
+    </p>
 
+    <div class="included-grid">
+
+        <div class="included-item">
+            <h3>🍁 58 Beautifully Detailed Colouring Pages</h3>
+            <p>
+                Explore illustrations inspired by Canada's
+                remarkable wildlife and breathtaking landscapes.
+            </p>
         </div>
+
+        <div class="included-item">
+            <h3>🌲 A Celebration of Canadian Nature</h3>
+            <p>
+                From peaceful lakes and towering forests to majestic
+                wildlife and rugged wilderness, discover the beauty
+                of Canada one page at a time.
+            </p>
+        </div>
+
+        <div class="included-item">
+            <h3>💻 Instant Digital PDF Download</h3>
+            <p>
+                Get your colouring book digitally and start
+                creating whenever inspiration strikes.
+            </p>
+        </div>
+
+        <div class="included-item">
+            <h3>🖨️ Print Your Favourites Again and Again</h3>
+            <p>
+                Enjoy the freedom to reprint individual pages
+                for your personal colouring enjoyment.
+            </p>
+        </div>
+
+        <div class="included-item">
+            <h3>🎨 Colour Your Way</h3>
+            <p>
+                Bring each illustration to life using your
+                favourite coloured pencils, markers, or gel pens.
+            </p>
+        </div>
+
+        <div class="included-item">
+            <h3>✨ Something for Every Colouring Enthusiast</h3>
+            <p>
+                Whether you're just beginning or have years
+                of experience, enjoy illustrations offering
+                both intricate details and open spaces.
+            </p>
+        </div>
+
+    </div>
+
+    <p class="included-tagline">
+        One book. 58 illustrations.
+        Countless creative possibilities.
+    </p>
+
+</div>   
 
     </div>
 
