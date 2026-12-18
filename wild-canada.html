@@ -343,6 +343,105 @@ footer {
         font-size: 2.2rem;
     }
 }
+    /* WILD CANADA IMAGE VIEWER */
+
+.preview-gallery img {
+    curs*r: zoom-in;
+}
+
+.preview-gallery im*:focus-visible {
+    outline: 3px *olid #355c42;
+    outline-offset: *px;
+}
+
+#imageViewer {
+    width: 9*%;
+    max-width: 1100px;
+    max-*eight: 95vh;
+    padding: 45px 15p* 20px;
+    border: none;
+    borde*-radius: 12px;
+    background: #ff*fff;
+    box-shadow: 0 10px 40px r*ba(0,0,0,0.3);
+    text-align: cen*er;
+    box-sizing: border-box;
+}
+*#imageViewer::backdrop {
+    backg*ound: rgba(*,0,0,0.85);
+}
+
+.viewer-content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+}
+
+#viewerImage {
+    display: block;
+    width: auto;
+    max-width: 80%;
+    max-height: 75vh;
+    object-fit: contain;
+}
+
+.viewer-arrow {
+    background: #355c42;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 45px;
+    height: 45px;
+    flex-shrink: 0;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+.viewer-arrow:hover {
+    background: #23432f;
+}
+
+.viewer-close {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    background: none;
+    border: none;
+    color: #333;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+#imageCounter {
+    margin-top: 15px;
+    color: #355c42;
+    font-weight: bold;
+}
+
+#imageViewer button:focus-visible {
+    outline: 3px solid #b78431;
+    outline-offset: 3px;
+}
+
+/* MOBILE VIEWER */
+
+@media (max-width: 600px) {
+
+    .viewer-content {
+        gap: 5px;
+    }
+
+    .viewer-arrow {
+        width: 32px;
+        height: 32px;
+        font-size: 17px;
+    }
+
+    #viewerImage {
+        max-width: calc(100% - 74px);
+        max-height: 70vh;
+    }
+}
 </style>
 </head>
 
@@ -645,6 +744,138 @@ footer {
     <p>Created in New Brunswick, Canada</p>
 
 </footer>
+<!-- WILD CANADA IMAGE VIEWER -->
 
+<dialog id="imageViewer" aria-label="Wild Canada illustration preview">
+
+    <button type="button" class="viewer-close"
+            id="closeViewer" aria-label="Close image viewer">
+        ✕
+    </button>
+
+    <div class="viewer-content">
+
+        <button type="button" class="viewer-arrow"
+                id="previousImage" aria-label="Previous illustration">
+            ❮
+        </button>
+
+        <img id="viewerImage"
+             src=""
+             alt="Wild Canada colouring illustration">
+
+        <button type="button" class="viewer-arrow"
+                id="nextImage" aria-label="Next illustration">
+            ❯
+        </button>
+
+    </div>
+
+    <p id="imageCounter" aria-live="polite"></p>
+
+</dialog>
+  <script>
+
+/* WILD CANADA IMAGE VIEWER */
+
+const galleryImages = Array.from(
+    document.querySelectorAll(".preview-gallery img")
+);
+
+const viewer = document.getElementById("imageViewer");
+const viewerImage = document.getElementById("viewerImage");
+const imageCounter = document.getElementById("imageCounter");
+
+const closeButton = document.getElementById("closeViewer");
+const previousButton = document.getElementById("previousImage");
+const nextButton = document.getElementById("nextImage");
+
+let currentImage = 0;
+
+/* Display selected illustration */
+
+function showImage(index) {
+
+    currentImage = (index + galleryImages.length)
+        % galleryImages.length;
+
+    viewerImage.src = galleryImages[currentImage].src;
+
+    viewerImage.alt = galleryImages[currentImage].alt;
+
+    imageCounter.textContent =
+        "Illustration " + (currentImage + 1) +
+        " of " + galleryImages.length;
+}
+
+/* Make gallery images clickable */
+
+galleryImages.forEach((image, index) => {
+
+    image.setAttribute("tabindex", "0");
+    image.setAttribute("role", "button");
+    image.setAttribute("aria-label",
+        "Enlarge " + image.alt);
+
+    function openImage() {
+        showImage(index);
+        viewer.showModal();
+        closeButton.focus();
+    }
+
+    image.addEventListener("click", openImage);
+
+    image.addEventListener("keydown", function(event) {
+        if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            openImage();
+        }
+    });
+
+});
+
+/* Navigation buttons */
+
+previousButton.addEventListener("click", function() {
+    showImage(currentImage - 1);
+});
+
+nextButton.addEventListener("click", function() {
+    showImage(currentImage + 1);
+});
+
+/* Close viewer */
+
+closeButton.addEventListener("click", function() {
+    viewer.close();
+});
+
+/* Keyboard navigation */
+
+document.addEventListener("keydown", function(event) {
+
+    if (!viewer.open) return;
+
+    if (event.key === "ArrowRight") {
+        showImage(currentImage + 1);
+    }
+
+    if (event.key === "ArrowLeft") {
+        showImage(currentImage - 1);
+    }
+
+});
+
+/* Close when clicking outside the image viewer */
+
+viewer.addEventListener("click", function(event) {
+
+    if (event.target === viewer) {
+        viewer.close();
+    }
+
+});
+
+</script>  
 </body>
 </html>
