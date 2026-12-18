@@ -228,7 +228,60 @@ header {
     margin-left: 25px;
     margin-top: 15px;
 }
+/* Wild Canada Preview Gallery */
 
+.preview-gallery {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    margin: 35px 0;
+}
+
+.preview-gallery img {
+    width: 100%;
+    height: auto;
+    display: block;
+    background: white;
+    padding: 10px;
+    border: 1px solid #e2e8df;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    box-sizing: border-box;
+}
+
+.gallery-closing {
+    text-align: center;
+    margin-top: 35px;
+}
+
+.gallery-closing h3 {
+    color: #355c42;
+    font-size: 1.4rem;
+    margin-bottom: 12px;
+}
+
+.gallery-closing p {
+    max-width: 650px;
+    margin: 0 auto;
+    line-height: 1.7;
+}
+
+/* Tablet */
+
+@media (max-width: 900px) {
+    .preview-gallery {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+    .preview-gallery {
+        grid-template-columns: 1fr;
+    }
+}
+    
 .faq {
     max-width: 900px;
     margin: auto;
@@ -460,21 +513,45 @@ footer {
 
     <div class="container">
 
-        <h2>A Journey Across Canada</h2>
+    <h2>Take a Peek Inside Wild Canada</h2>
 
-        <p class="section-intro">
-            Explore iconic Canadian scenery through beautifully crafted illustrations
-            designed for relaxation, creativity, and enjoyment.
-        </p>
+<p class="section-intro">
+    From majestic wildlife to peaceful wilderness landscapes,
+    every illustration captures a little of what makes
+    Canada extraordinary.
+</p>
 
-        <div class="gallery">
+<p class="section-intro">
+    Here's a glimpse of the creative adventure waiting inside.
+</p>
 
-            <img src="images/sample1.png" alt="Sample Page 1">
-            <img src="images/sample2.png" alt="Sample Page 2">
-            <img src="images/sample3.png" alt="Sample Page 3">
-            <img src="images/sample4.png" alt="Sample Page 4">
+<div class="preview-gallery">
 
-        </div>
+    <img src="images/sample1.png" alt="Wild Canada sample colouring page 1">
+
+    <img src="images/sample2.png" alt="Wild Canada sample colouring page 2">
+
+    <img src="images/sample3.png" alt="Wild Canada sample colouring page 3">
+
+    <img src="images/sample4.png" alt="Wild Canada sample colouring page 4">
+
+    <img src="images/sample5.png" alt="Wild Canada sample colouring page 5">
+
+    <img src="images/sample6.png" alt="Wild Canada sample colouring page 6">
+
+</div>
+
+<div class="gallery-closing">
+
+    <h3>And that's just the beginning...</h3>
+
+    <p>
+        With 58 detailed illustrations to explore,
+        there's always another little piece of Canada
+        waiting for your creative touch.
+    </p>
+
+</div>  
 
     </div>
 
