@@ -1,57 +1,216 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Explore free colouring pages, printable activities, and educational resources inspired by Canadian nature and wildlife from KH Creative Works.">
+  <title>Free Resources | KH Creative Works</title>
+  <style>
+    :root { --forest:#2f5d3f; --pine:#40654a; --sage:#748c76; --cream:#f7f5ef; --light:#fff; --text:#333; --accent:#c89f65; }
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body { font-family:Georgia,serif; background:var(--cream); color:var(--text); line-height:1.7; }
+    .container { width:90%; max-width:1200px; margin:auto; }
+    header { background:var(--cream); }
+    .navbar { display:flex; justify-content:space-between; align-items:center; gap:25px; width:90%; max-width:1200px; margin:auto; padding:15px 0; }
+    .logo-container a { display:flex; align-items:center; gap:15px; text-decoration:none; }
+    .logo { height:60px; width:auto; }
+    .site-title { color:var(--forest); font-size:1.3rem; font-weight:bold; }
+    .nav-links { display:flex; align-items:center; gap:25px; list-style:none; }
+    .nav-links a,.nav-links summary { color:var(--forest); text-decoration:none; font: bold 1rem Georgia,serif; cursor:pointer; }
+    .nav-links a:hover,.nav-links summary:hover { color:var(--sage); }
+    .nav-links a:focus-visible,.nav-links summary:focus-visible,footer a:focus-visible,.btn:focus-visible { outline:3px solid var(--accent); outline-offset:4px; }
+    .dropdown { position:relative; }
+    .dropdown summary { list-style:none; }
+    .dropdown summary::-webkit-details-marker { display:none; }
+    .dropdown summary::after { content:" ▼"; font-size:.7rem; }
+    .dropdown-menu { display:none; position:absolute; top:100%; left:0; min-width:210px; background:white; box-shadow:0 5px 15px rgba(0,0,0,.15); border-radius:5px; padding:10px 0; z-index:100; }
+    .dropdown[open] .dropdown-menu { display:block; }
+    .dropdown-menu a { display:block; padding:10px 20px; white-space:nowrap; font-weight:normal; }
+    .dropdown-menu a:hover { background:var(--cream); }
+    .resources-hero { background:white; text-align:center; padding:75px 20px; }
+    .resources-hero h1 { color:var(--forest); font-size:2.8rem; margin-bottom:20px; line-height:1.2; }
+    .resources-hero p { max-width:750px; margin:0 auto 15px; font-size:1.15rem; }
+    .resources-banner { background:var(--cream); padding:40px 0 0; }
+    .resources-banner-image { display:block; width:100%; height:auto; border-radius:10px; box-shadow:0 8px 25px rgba(0,0,0,.15); }
+    .resources-section { padding:80px 0; }
+    .resources-section h2,.download-section h2,.shop-promotion h2 { text-align:center; color:var(--forest); margin-bottom:18px; }
+    .section-intro,.download-intro { text-align:center; max-width:750px; margin:0 auto 45px; }
+    .resource-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:30px; }
+    .resource-card { background:white; border-radius:10px; padding:35px 30px; text-align:center; box-shadow:0 5px 18px rgba(0,0,0,.08); transition:transform .2s,box-shadow .2s; }
+    .resource-card:hover { transform:translateY(-4px); box-shadow:0 8px 25px rgba(0,0,0,.12); }
+    .resource-icon { font-size:3rem; margin-bottom:20px; }
+    .resource-card h3 { color:var(--forest); font-size:1.35rem; margin-bottom:15px; }
+    .resource-card p { margin-bottom:15px; }
+    .resource-note { color:var(--sage); font-size:.9rem; font-style:italic; }
+    .download-section { background:white; padding:75px 0; }
+    .download-placeholder { max-width:800px; margin:auto; padding:40px; background:var(--cream); border:1px solid #d9dfd5; border-radius:10px; text-align:center; }
+    .download-placeholder h3 { color:var(--forest); margin-bottom:15px; }
+    .download-placeholder p { max-width:600px; margin:0 auto 15px; }
+    .shop-promotion { padding:75px 20px; text-align:center; }
+    .shop-promotion p { max-width:700px; margin:0 auto 25px; }
+    .btn { display:inline-block; background:var(--forest); color:white; text-decoration:none; padding:13px 27px; border-radius:4px; transition:background .2s; }
+    .btn:hover { background:var(--pine); }
+    footer { background:var(--forest); color:white; padding:55px 20px 20px; }
+    .footer-container { max-width:1200px; margin:auto; display:grid; grid-template-columns:2fr 1fr 1fr; gap:50px; }
+    .footer-column h3 { color:white; margin-bottom:18px; font-size:1.2rem; }
+    .footer-column p { margin-bottom:12px; }
+    .footer-column ul { list-style:none; }
+    .footer-column li { margin-bottom:10px; }
+    .footer-column a { color:white; text-decoration:none; }
+    .footer-column a:hover { text-decoration:underline; color:#e5d0b2; }
+    .footer-tagline { font-style:italic; color:#e5d0b2; }
+    .footer-bottom { max-width:1200px; margin:40px auto 0; padding-top:20px; border-top:1px solid rgba(255,255,255,.3); text-align:center; font-size:.9rem; }
+    .footer-bottom p { margin-bottom:5px; }
+    @media (max-width:768px) {
+      .navbar { flex-direction:column; }
+      .nav-links { flex-wrap:wrap; justify-content:center; gap:15px; }
+      .dropdown-menu { left:50%; transform:translateX(-50%); }
+      .resources-hero h1 { font-size:2.2rem; }
+      .resource-grid,.footer-container { grid-template-columns:1fr; }
+      .footer-container { gap:30px; text-align:center; }
+      .footer-bottom { margin-top:30px; }
+    }
+    @media (max-width:400px) {
+      .site-title { font-size:1.1rem; }
+      .nav-links { gap:12px; }
+      .download-placeholder { padding:25px 20px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- MAIN NAVIGATION -->
+  <header>
+    <nav class="navbar" aria-label="Main navigation">
+      <div class="logo-container">
+        <a href="index.html">
+          <img src="images/logo.png" alt="KH Creative Works Logo" class="logo">
+          <span class="site-title">KH Creative Works</span>
+        </a>
+      </div>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li>
+          <details class="dropdown">
+            <summary>Shop</summary>
+            <div class="dropdown-menu">
+              <a href="shop.html">All Products</a>
+              <a href="wild-canada.html">Wild Canada</a>
+              <a href="wild-edibles.html">Wild Edibles</a>
+            </div>
+          </details>
+        </li>
+        <li><a href="free-resources.html" aria-current="page">Free Resources</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
 
-<meta name="description"
-content="Explore free colouring pages, printable activities, and educational resources inspired by Canadian nature and wildlife from KH Creative Works.">
+  <main>
+    <!-- INTRODUCTION -->
+    <section class="resources-hero">
+      <div class="container">
+        <h1>Free Resources</h1>
+        <p>A little creativity, inspiration, and discovery, completely free!</p>
+        <p>Explore complimentary colouring pages, printable activities, and educational resources inspired by Canada's beautiful landscapes, wildlife, and natural world.</p>
+      </div>
+    </section>
 
-<title>Free Resources | KH Creative Works</title>
+    <!-- BANNER IMAGE -->
+    <section class="resources-banner" aria-label="Free Resources banner">
+      <div class="container">
+        <img src="images/free-resource-banner.jpg" alt="Creative workspace with Canadian wildlife colouring pages and printable activities" class="resources-banner-image">
+      </div>
+    </section>
 
-<style>
+    <!-- RESOURCE CATEGORIES -->
+    <section class="resources-section">
+      <div class="container">
+        <h2>Explore Our Free Resources</h2>
+        <p class="section-intro">Whether you enjoy colouring, learning about nature, or discovering new creative activities, there's something here for you.</p>
+        <div class="resource-grid">
+          <article class="resource-card">
+            <div class="resource-icon" aria-hidden="true">🎨</div>
+            <h3>Free Colouring Pages</h3>
+            <p>Enjoy printable colouring pages inspired by Canadian wildlife, forests, lakes, and landscapes.</p>
+            <p class="resource-note">Individual downloads will appear in the gallery below.</p>
+          </article>
+          <article class="resource-card">
+            <div class="resource-icon" aria-hidden="true">🧩</div>
+            <h3>Printable Activities</h3>
+            <p>Discover word searches, puzzles, and creative activities designed for relaxation and enjoyment.</p>
+            <p class="resource-note">New printable activities will be added as they become available.</p>
+          </article>
+          <article class="resource-card">
+            <div class="resource-icon" aria-hidden="true">🍁</div>
+            <h3>Educational Resources</h3>
+            <p>Explore interesting information about Canadian wildlife, plants, natural habitats, and outdoor heritage.</p>
+            <p class="resource-note">Educational downloads will be added to our collection.</p>
+          </article>
+        </div>
+      </div>
+    </section>
 
-/* COLOURS */
+    <!-- DOWNLOAD LIBRARY -->
+    <section class="download-section" id="downloads">
+      <div class="container">
+        <h2>Free Download Library</h2>
+        <p class="download-intro">This is where you'll find our growing collection of downloadable resources. Each item will have its own preview and download link.</p>
+        <div class="download-placeholder">
+          <h3>Our Free Resource Library</h3>
+          <p>We're preparing a collection of printable colouring pages, activities, and educational materials.</p>
+          <p>Check back for new additions, and follow KH Creative Works on Facebook for updates.</p>
+        </div>
+      </div>
+    </section>
 
-:root {
-    --forest: #2f5d3f;
-    --pine: #40654a;
-    --sage: #748c76;
-    --cream: #f7f5ef;
-    --light: #ffffff;
-    --text: #333333;
-    --accent: #c89f65;
-}
+    <!-- SHOP PROMOTION -->
+    <section class="shop-promotion">
+      <div class="container">
+        <h2>Enjoy Our Free Resources?</h2>
+        <p>Explore our collection of nature-inspired books, educational guides, and creative publications available through KH Creative Works.</p>
+        <a href="shop.html" class="btn">Visit Our Shop</a>
+      </div>
+    </section>
+  </main>
 
-/* GENERAL */
-
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-body {
-    font-family: Georgia, serif;
-    background: var(--cream);
-    color: var(--text);
-    line-height: 1.7;
-}
-
-.container {
-    width: 90%;
-    max-width: 1200px;
-    margin: auto;
-}
-
-/* HEADER */
-
-header {
-    background: var(--cream);
-}
-
-.navbar {
-    display: flex;
-    justify-content: space-between;
-    align-
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-container">
+      <div class="footer-column">
+        <h3>KH Creative Works</h3>
+        <p class="footer-tagline">Artfully made, professionally presented.</p>
+        <p>Nature-inspired books, guides, and creative projects.</p>
+        <p>Proudly created in New Brunswick, Canada.</p>
+        <p>Follow us on <a href="https://www.facebook.com/kenhathawaybusiness" target="_blank" rel="noopener noreferrer">Facebook</a></p>
+      </div>
+      <div class="footer-column">
+        <h3>Explore</h3>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="shop.html">Shop</a></li>
+          <li><a href="free-resources.html">Free Resources</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h3>Legal</h3>
+        <ul>
+          <li><a href="legal.html#privacy">Privacy Policy</a></li>
+          <li><a href="legal.html#terms">Terms of Use</a></li>
+          <li><a href="legal.html#affiliate">Affiliate Disclosure</a></li>
+          <li><a href="legal.html#ai">Use of AI</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; <span id="copyright-year">2026</span> KH Creative Works. All rights reserved.</p>
+      <p>Created in New Brunswick, Canada.</p>
+    </div>
+  </footer>
+  <script>
+    document.getElementById('copyright-year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
