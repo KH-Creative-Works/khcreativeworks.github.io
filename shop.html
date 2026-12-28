@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<meta name="description"
+content="Explore nature-inspired colouring books, educational guides, and creative resources from KH Creative Works in New Brunswick, Canada.">
+
+<title>Shop | KH Creative Works</title>
+
+<style>
+
+/* =========================
+   COLOURS
+========================= */
+
+:root {
+    --forest: #2f5d3f;
+    --pine: #40654a;
+    --sage: #748c76;
+    --cream: #f7f5ef;
+    --light: #ffffff;
+    --text: #333333;
+    --accent: #c89f65;
+}
+
+/* =========================
+   GENERAL
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Georgia, serif;
+    background: var(--cream);
+    color: var(--text);
+    line-height: 1.7;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: auto;
+}
+
+/* =========================
+   HEADER
+========================= */
+
+header {
+    background: var(--cream);
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 15px 0;
+}
+
+.logo-container a {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    text-decoration: none;
+}
+
+.logo {
+    height: 60px;
+}
+
+.site-title {
+    color: var(--forest);
+    font-size: 1.3rem;
+    font-weight: bold;
+}
+
+/* =========================
+   NAVIGATION
+========================= */
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    list-style: none;
+}
+
+.nav-links a,
+.nav-links summary {
+    color: var(--forest);
+    text-decoration: none;
+    font-size: 1rem;
+    font-family: Georgia, serif;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.nav-links a:hover,
+.nav-links summary:hover {
+    color: var(--sage);
+}
+
+.nav-links a:focus-visible,
+.nav-links summary:focus-visible,
+footer a:focus-visible,
+.btn:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 4px;
+}
+
+/* =========================
+   SHOP DROPDOWN
+========================= */
+
+.dropdown {
+    position: relative;
+}
+
+.dropdown summary {
+    list-style: none;
+}
+
+.dropdown summary::-webkit-details-marker {
+    display: none;
+}
+
+.dropdown summary::after {
+    content: " ▼";
+    font-size: 0.7rem;
+}
+
+.dropdown-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    min-width: 210px;
+    background: white;
+    box-shadow: 0 5px 15px rgba(0,0,0,.15);
+    border-radius: 5px;
+    padding: 10px 0;
+    z-index: 100;
+}
+
+.dropdown[open] .dropdown-menu {
+    display: block;
+}
+
+.dropdown-menu a {
+    display: block;
+    padding: 10px 20px;
+    white-space: nowrap;
+    font-weight: normal;
+}
+
+.dropdown-menu a:hover {
+    background: var(--cream);
+}
+
+/* =========================
+   SHOP INTRODUCTION
+========================= */
+
+.shop-hero {
+    background: white;
+    text-align: center;
+    padding: 75px 20px;
+}
+
+.shop-hero h1 {
+    color: var(--forest);
+    font-size: 2.8rem;
+    margin-bottom: 20px;
+    line-height: 1.2;
+}
+
+.shop-hero p {
+    max-width: 750px;
+    margin: auto;
+    font-size: 1.15rem;
+}
+
+/* =========================
+   PRODUCT SECTION
+========================= */
+
+.shop-section {
+    padding: 80px 0;
+}
+
+.shop-section h2 {
+    text-align: center;
+    color: var(--forest);
+    margin-bottom: 15px;
+}
+
+.section-intro {
+    text-align: center;
+    max-width: 750px;
+    margin: 0 auto 45px;
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 35px;
+    align-items: stretch;
+}
+
+/* =========================
+   PRODUCT CARDS
+========================= */
+
+.product-card {
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 5px 18px rgba(0,0,0,.09);
+    display: flex;
+    flex-direction: column;
+    transition: transform .2s ease,
+                box-shadow .2s ease;
+}
+
+.product-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 25px rgba(0,0,0,.13);
+}
+
+.product-image {
+    padding: 35px 25px 10px;
+    text-align: center;
+}
+
+.product-image img {
+    width: 210px;
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: auto;
+    border-radius: 4px;
+    box-shadow: 0 8px 22px rgba(0,0,0,.18);
+}
+
+.product-content {
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.product-category {
+    color: var(--sage);
+    font-size: .9rem;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.product-content h3 {
+    color: var(--forest);
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+}
+
+.product-content p {
+    margin-bottom: 20px;
+}
+
+.product-content .btn {
+    align-self: flex-start;
+    margin-top: auto;
+}
+
+/* =========================
+   BUTTONS
+========================= */
+
+.btn {
+    display: inline-block;
+    background: var(--forest);
+    color: white;
+    text-decoration: none;
+    padding: 13px 27px;
+    border-radius: 4px;
+    transition: background .2s ease;
+}
+
+.btn:hover {
+    background: var(--pine);
+}
+
+/* =========================
+   FUTURE PRODUCTS
+========================= */
+
+.future-section {
+    background: white;
+    padding: 65px 20px;
+    text-align: center;
+}
+
+.future-section h2 {
+    color: var(--forest);
+    margin-bottom: 20px;
+}
+
+.future-section p {
+    max-width: 700px;
+    margin: auto;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+    background: var(--forest);
+    color: white;
+    padding: 55px 20px 20px;
+}
+
+.footer-container {
+    max-width: 1200px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 50px;
+}
+
+.footer-column h3 {
+    color: white;
+    margin-bottom: 18px;
+    font-size: 1.2rem;
+}
+
+.footer-column p {
+    margin-bottom: 12px;
+}
+
+.footer-column ul {
+    list-style: none;
+}
+
+.footer-column li {
+    margin-bottom: 10px;
+}
+
+.footer-column a {
+    color: white;
+    text-decoration: none;
+}
+
+.footer-column a:hover {
+    text-decoration: underline;
+    color: #e5d0b2;
+}
+
+.footer-tagline {
+    font-style: italic;
+    color: #e5d0b2;
+}
+
+.footer-bottom {
+    max-width: 1200px;
+    margin: 40px auto 0;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255,255,255,.3);
+    text-align: center;
+    font-size: .9rem;
+}
+
+.footer-bottom p {
+    margin-bottom: 5px;
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 768px) {
+
+    .navbar {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .dropdown-menu {
+        left: 50%;
+        transform: translateX(-50%);
+    }
+
+    .shop-hero h1 {
+        font-size: 2.2rem;
+    }
+
+    .product-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .footer-container {
+        grid-template-columns: 1fr;
+        gap: 30px;
+        text-align: center;
+    }
+
+    .footer-bottom {
+        margin-top: 30px;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- =========================
+     HEADER
+========================= -->
+
+<header>
+
+<nav class="navbar" aria-label="Main navigation">
+
+    <div class="logo-container">
+
+        <a href="index.html">
+
+            <img src="images/logo.png"
+                 alt="KH Creative Works Logo"
+                 class="logo">
+
+            <span class="site-title">
+                KH Creative Works
+            </span>
+
+        </a>
+
+    </div>
+
+    <ul class="nav-links">
+
+        <li>
+            <a href="index.html">Home</a>
+        </li>
+
+        <li>
+            <a href="about.html">About</a>
+        </li>
+
+        <li>
+
+            <details class="dropdown">
+
+                <summary>Shop</summary>
+
+                <div class="dropdown-menu">
+
+                    <a href="shop.html">
+                        All Products
+                    </a>
+
+                    <a href="wild-canada.html">
+                        Wild Canada
+                    </a>
+
+                    <a href="wild-edibles.html">
+                        Wild Edibles
+                    </a>
+
+                </div>
+
+            </details>
+
+        </li>
+
+        <li>
+            <a href="free-resources.html">
+                Free Resources
+            </a>
+        </li>
+
+        <li>
+            <a href="contact.html">
+                Contact
+            </a>
+        </li>
+
+    </ul>
+
+</nav>
+
+</header>
+
+
+<!-- =========================
+     SHOP INTRODUCTION
+========================= -->
+
+<main>
+
+<section class="shop-hero">
+
+    <div class="container">
+
+        <h1>Shop KH Creative Works</h1>
+
+        <p>
+            Discover nature-inspired colouring books,
+            educational guides, and creative resources
+            celebrating Canada's landscapes, wildlife,
+            and outdoor heritage.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     FEATURED PRODUCTS
+========================= -->
+
+<section class="shop-section">
+
+<div class="container">
+
+    <h2>Our Publications</h2>
+
+    <p class="section-intro">
+        Explore our growing collection of publications
+        designed to inspire creativity, encourage learning,
+        and celebrate the natural world.
+    </p>
+
+    <div class="product-grid">
+
+
+        <!-- PRODUCT 1: WILD CANADA -->
+
+        <article class="product-card">
+
+            <div class="product-image">
+
+                <img
+                    src="images/wild-canada-cover.jpg"
+                    alt="Wild Canada Adult Colouring Book cover"
+                    loading="lazy">
+
+            </div>
+
+            <div class="product-content">
+
+                <p class="product-category">
+                    Adult Colouring Book
+                </p>
+
+                <h3>Wild Canada</h3>
+
+                <p>
+                    Discover the beauty of Canada's wilderness
+                    through detailed illustrations featuring
+                    wildlife, forests, lakes, and natural
+                    landscapes.
+                </p>
+
+                <p>
+                    Created for adults who enjoy colouring,
+                    relaxation, and the wonders of nature.
+                </p>
+
+                <a href="wild-canada.html" class="btn">
+                    View Details
+                </a>
+
+            </div>
+
+        </article>
+
+
+        <!-- PRODUCT 2: WILD EDIBLES -->
+
+        <article class="product-card">
+
+            <div class="product-image">
+
+                <img
+                    src="images/wild-edibles-cover.jpg"
+                    alt="Wild Edibles Made Simple book cover"
+                    loading="lazy">
+
+            </div>
+
+            <div class="product-content">
+
+                <p class="product-category">
+                    Educational Guide
+                </p>
+
+                <h3>Wild Edibles Made Simple</h3>
+
+                <p>
+                    Explore the fascinating world of wild
+                    edible plants and discover an approachable
+                    introduction to nature's abundance.
+                </p>
+
+                <p>
+                    A guide created to encourage curiosity,
+                    learning, and a greater appreciation
+                    for the natural world.
+                </p>
+
+                <a href="wild-edibles.html" class="btn">
+                    View Details
+                </a>
+
+            </div>
+
+        </article>
+
+
+    </div>
+
+</div>
+
+</section>
+
+
+<!-- =========================
+     FUTURE PRODUCTS
+========================= -->
+
+<section class="future-section">
+
+    <div class="container">
+
+        <h2>More Creative Projects Ahead</h2>
+
+        <p>
+            KH Creative Works is continually exploring
+            new ideas, including Canadian wildlife imagery,
+            printable activities, and additional
+            nature-inspired publications.
+        </p>
+
+    </div>
+
+</section>
+
+</main>
+
+
+<!-- =========================
+     FOOTER
+========================= -->
+
+<footer>
+
+<div class="footer-container">
+
+
+    <!-- BRAND -->
+
+    <div class="footer-column">
+
+        <h3>KH Creative Works</h3>
+
+        <p class="footer-tagline">
+            Artfully made, professionally presented.
+        </p>
+
+        <p>
+            Nature-inspired books, guides,
+            and creative projects.
+        </p>
+
+        <p>
+            Proudly created in New Brunswick, Canada.
+        </p>
+
+        <p>
+            Follow us on
+            <a href="https://www.facebook.com/kenhathawaybusiness"
+               target="_blank"
+               rel="noopener noreferrer">
+                Facebook
+            </a>
+        </p>
+
+    </div>
+
+
+    <!-- EXPLORE -->
+
+    <div class="footer-column">
+
+        <h3>Explore</h3>
+
+        <ul>
+
+            <li>
+                <a href="index.html">Home</a>
+            </li>
+
+            <li>
+                <a href="about.html">About</a>
+            </li>
+
+            <li>
+                <a href="shop.html">Shop</a>
+            </li>
+
+            <li>
+                <a href="free-resources.html">
+                    Free Resources
+                </a>
+            </li>
+
+            <li>
+                <a href="contact.html">Contact</a>
+            </li>
+
+        </ul>
+
+    </div>
+
+
+    <!-- LEGAL -->
+
+    <div class="footer-column">
+
+        <h3>Legal</h3>
+
+        <ul>
+
+            <li>
+                <a href="legal.html#privacy">
+                    Privacy Policy
+                </a>
+            </li>
+
+            <li>
+                <a href="legal.html#terms">
+                    Terms of Use
+                </a>
+            </li>
+
+            <li>
+                <a href="legal.html#affiliate">
+                    Affiliate Disclosure
+                </a>
+            </li>
+
+            <li>
+                <a href="legal.html#ai">
+                    Use of AI
+                </a>
+            </li>
+
+        </ul>
+
+    </div>
+
+</div>
+
+
+<!-- COPYRIGHT -->
+
+<div class="footer-bottom">
+
+    <p>
+        &copy;
+        <span id="copyright-year">2026</span>
+        KH Creative Works. All rights reserved.
+    </p>
+
+    <p>
+        Created in New Brunswick, Canada.
+    </p>
+
+</div>
+
+</footer>
+
+
+<script>
+document.getElementById("copyright-year").textContent =
+    new Date().getFullYear();
+</script>
+
+</body>
+</html>
