@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<meta name="description"
+content="Explore free colouring pages, printable activities, and educational resources from KH Creative Works. Inspired by Canadian nature and wildlife.">
+
+<title>Free Resources | KH Creative Works</title>
+
+<style>
+
+/* =========================
+   COLOURS
+========================= */
+
+:root {
+    --forest: #2f5d3f;
+    --pine: #40654a;
+    --sage: #748c76;
+    --cream: #f7f5ef;
+    --light: #ffffff;
+    --text: #333333;
+    --accent: #c89f65;
+}
+
+/* =========================
+   GENERAL
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Georgia, serif;
+    background: var(--cream);
+    color: var(--text);
+    line-height: 1.7;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: auto;
+}
+
+/* =========================
+   HEADER
+========================= */
+
+header {
+    background: var(--cream);
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 15px 0;
+}
+
+.logo-container a {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    text-decoration: none;
+}
+
+.logo {
+    height: 60px;
+}
+
+.site-title {
+    color: var(--forest);
+    font-size: 1.3rem;
+    font-weight: bold;
+}
+
+/* =========================
+   NAVIGATION
+========================= */
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    list-style: none;
+}
+
+.nav-links a,
+.nav-links summary {
+    color: var(--forest);
+    text-decoration: none;
+    font-size: 1rem;
+    font-family: Georgia, serif;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.nav-links a:hover,
+.nav-links summary:hover {
+    color: var(--sage);
+}
+
+.nav-links a:focus-visible,
+.nav-links summary:focus-visible,
+footer a:focus-visible,
+.btn:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 4px;
+}
+
+/* =========================
+   SHOP DROPDOWN
+========================= */
+
+.dropdown {
+    position: relative;
+}
+
+.dropdown summary {
+    list-style: none;
+}
+
+.dropdown summary::-webkit-details-marker {
+    display: none;
+}
+
+.dropdown summary::after {
+    content: " ▼";
+    font-size: 0.7rem;
+}
+
+.dropdown-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    min-width: 210px;
+    background: white;
+    box-shadow: 0 5px 15px rgba(0,0,0,.15);
+    border-radius: 5px;
+    padding: 10px 0;
+    z-index: 100;
+}
+
+.dropdown[open] .dropdown-menu {
+    display: block;
+}
+
+.dropdown-menu a {
+    display: block;
+    padding: 10px 20px;
+    white-space: nowrap;
+    font-weight: normal;
+}
+
+.dropdown-menu a:hover {
+    background: var(--cream);
+}
+
+/* =========================
+   PAGE INTRODUCTION
+========================= */
+
+.resources-hero {
+    background: white;
+    text-align: center;
+    padding: 75px 20px;
+}
+
+.resources-hero h1 {
+    color: var(--forest);
+    font-size: 2.8rem;
+    margin-bottom: 20px;
+    line-height: 1.2;
+}
+
+.resources-hero p {
+    max-width: 750px;
+    margin: auto;
+    font-size: 1.15rem;
+}
+
+/* =========================
+ 
